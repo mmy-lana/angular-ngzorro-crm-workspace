@@ -477,6 +477,12 @@ export class CrmStorageService {
         changed = true;
       }
     }
+    if (changed) {
+      // Persist the adopted registry before it is consulted again: without
+      // this write the absorbed deletions live only in this throwaway map,
+      // and the very envelope that carried them could still resurrect a row.
+      this.writeRaw(CRM_STORAGE_KEYS.TOMBSTONES, JSON.stringify([...registry.values()]));
+    }
     return changed;
   }
 }

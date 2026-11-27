@@ -115,7 +115,7 @@ src/
 ## Local Development
 
 ### Prerequisites
-* Node.js: `>= 20.0.0`
+* Node.js: `^22.22.3 || ^24.15.0 || >=26.0.0` (the Angular 22 engine range — see `engines` in `package.json`; `.nvmrc` pins 24)
 * Package Manager: `pnpm` (`npm install -g pnpm`)
 
 ### Installation
@@ -150,7 +150,7 @@ pnpm run lint
 
 ## Environment Configuration
 
-Copy `.env.example` to `.env` to customize runtime parameters:
+Configuration is **build-time**, not runtime: `pnpm build` / `pnpm start` first run `scripts/write-build-env.mjs`, which reads `.env` (copy `.env.example`) and the process environment (process wins) and bakes the values below into the bundle via `src/generated/build-env.ts`. A `.env` file alone does nothing at runtime — rebuild to apply changes.
 
 ```env
 CRM_APP_NAME="angular-ngzorro-crm-workspace"
@@ -161,6 +161,27 @@ CRM_APP_ENV="development"
 CRM_SEED_DEMO_DATA="true"
 ```
 
+Behavior of `CRM_SEED_DEMO_DATA` in the built bundle:
+
+* `"true"` / `"1"` — an empty workspace is populated with the fictional demo dataset (10 accounts / 25 contacts / 15 opportunities / 40 activities).
+* `"false"` / `"0"` — never seeded.
+* unset — seeds only a dev build served from `localhost` / `127.0.0.1`; every other build starts empty. A published production build therefore never fabricates records.
+
+Verify the wiring with `CRM_SEED_DEMO_DATA=true pnpm build` — the generated `src/generated/build-env.ts` (and the bundle) carries the flag.
+
+**Live demo:** the deployment at [angular-ngzorro-crm-workspace.vercel.app](https://angular-ngzorro-crm-workspace.vercel.app) is built with `CRM_SEED_DEMO_DATA=true` set in the host's build environment, so it shows the demo dataset; the same repository built without the flag starts with an empty workspace.
+
+---
+
+## Dependency Policy
+
+Supply-chain posture (SEC-002):
+
+* **Pinned versions:** every dependency in `package.json` uses a caret range matching the locked resolution — no `"latest"` specifiers. `pnpm-lock.yaml` is authoritative; CI installs with `pnpm install --frozen-lockfile` so a lockfile-less resolution can never ship.
+* **Scoped build scripts:** dependency lifecycle scripts are allow-listed per package in `pnpm-workspace.yaml` (`allowBuilds`, pnpm 11's per-package form of `onlyBuiltDependencies`). Everything else installs without executing third-party code.
+* **Verification stays on:** dependency verification prompts are never disabled (`verify-deps-before-run` is not overridden anywhere in the repo).
+* **Transitive security pins:** `pnpm-workspace.yaml` `overrides` force `zod` to `>=4.6.6` (memory-exhaustion advisory GHSA-mrhx-c7xc-m3w5).
+
 ---
 
 ## Verification Standards
@@ -168,3 +189,15 @@ CRM_SEED_DEMO_DATA="true"
 * Concurrency Testing: Deleting a record in Window A emits an indexed tombstone (`CRM_STORAGE_KEYS.TOMBSTONES`). Sibling windows adopt the tombstone and prevent record resurrection during incoming version merges.
 * Responsive Audit: Validated across 360px, 390px, 430px (mobile card streams), 768px (tablet priority tab bar), and 1024px+ (desktop data-dense console).
 * Zero UTC Skew: Calendar operations use `toLocalDateOnly()` to prevent timezone shifts across non-UTC date comparisons.
+
+---
+
+## Continuous Integration
+
+Every pull request and push to `main` runs `.github/workflows/ci.yml`: `pnpm install --frozen-lockfile` → `pnpm lint` → `pnpm test` → `pnpm build`. The workflow is the release gate for the verification standards above.
+
+---
+
+## License
+
+This project is open source under the [MIT License](LICENSE) — © 2026 Muhammad Maulana Yusuf.

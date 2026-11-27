@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SupportedIcon, WorkspaceTab } from '@core/models/crm.models';
@@ -93,6 +93,8 @@ const NAV_OPTION_PREFIX = 'nav:';
           nz-dropdown
           nzTrigger="click"
           [nzDropdownMenu]="navigationMenu"
+          [nzVisible]="launcherMenuOpen()"
+          (nzVisibleChange)="launcherMenuOpen.set($event)"
           role="button"
           tabindex="0"
           aria-haspopup="menu"
@@ -141,6 +143,8 @@ const NAV_OPTION_PREFIX = 'nav:';
             nz-dropdown
             nzTrigger="click"
             [nzDropdownMenu]="overflowMenu"
+            [nzVisible]="overflowMenuOpen()"
+            (nzVisibleChange)="overflowMenuOpen.set($event)"
             role="button"
             tabindex="0"
             aria-haspopup="menu"
@@ -163,7 +167,7 @@ const NAV_OPTION_PREFIX = 'nav:';
                   class="tab-bar__menu-item"
                   role="menuitem"
                   [class.is-active]="tab.id === activeTabId()"
-                  (click)="tabSelect.emit(tab.id)"
+                  (click)="onOverflowTabSelect(tab.id)"
                 >
                   <span class="tab-bar__dot" [class.is-dirty]="tab.isDirty" aria-hidden="true"></span>
                   <nz-icon [nzType]="tab.icon" />
@@ -183,7 +187,7 @@ const NAV_OPTION_PREFIX = 'nav:';
                   type="button"
                   class="tab-bar__menu-item"
                   role="menuitem"
-                  (click)="navigateObject.emit(entry.target)"
+                  (click)="onNavigate(entry.target)"
                 >
                   <nz-icon [nzType]="entry.icon" />
                   <span class="tab-bar__menu-text">
@@ -208,6 +212,12 @@ export class ConsoleTabBarComponent {
   public readonly tabSelect = output<string>();
   public readonly tabClose = output<string>();
   public readonly navigateObject = output<NavigationTarget>();
+
+  /** Controlled dropdown state so a selection can close the menu (UI-001):
+   * plain buttons inside nz-dropdown-menu never trigger ng-zorro's
+   * menu-item close, leaving the overlay parked over the destination. */
+  protected readonly launcherMenuOpen = signal(false);
+  protected readonly overflowMenuOpen = signal(false);
 
   protected readonly activeTab = computed<WorkspaceTab>(() => {
     const all = this.tabs();
@@ -240,6 +250,18 @@ export class ConsoleTabBarComponent {
       return;
     }
     this.tabSelect.emit(value);
+  }
+
+  /** Launcher selection: close the dropdown first, then navigate (UI-001). */
+  protected onNavigate(target: NavigationTarget): void {
+    this.launcherMenuOpen.set(false);
+    this.navigateObject.emit(target);
+  }
+
+  /** Overflow selection: close the dropdown first, then activate the tab. */
+  protected onOverflowTabSelect(tabId: string): void {
+    this.overflowMenuOpen.set(false);
+    this.tabSelect.emit(tabId);
   }
 
   /**

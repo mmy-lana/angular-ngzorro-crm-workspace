@@ -4,40 +4,44 @@
   "private": true,
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node scripts/write-build-env.mjs && ng serve",
     "dev": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "lint": "ng lint"
+    "build": "node scripts/write-build-env.mjs && ng build",
+    "watch": "node scripts/write-build-env.mjs && ng build --watch --configuration development",
+    "lint": "ng lint",
+    "test": "ng test"
   },
   "dependencies": {
-    "@angular/animations": "latest",
-    "@angular/cdk": "latest",
-    "@angular/common": "latest",
-    "@angular/compiler": "latest",
-    "@angular/core": "latest",
-    "@angular/forms": "latest",
-    "@angular/platform-browser": "latest",
-    "@angular/platform-browser-dynamic": "latest",
-    "@angular/router": "latest",
-    "@ant-design/icons-angular": "latest",
-    "ng-zorro-antd": "latest",
-    "rxjs": "latest",
-    "tslib": "latest",
-    "zone.js": "latest"
+    "@angular/animations": "^22.2.3",
+    "@angular/cdk": "^22.2.4",
+    "@angular/common": "^22.2.3",
+    "@angular/compiler": "^22.2.3",
+    "@angular/core": "^22.2.3",
+    "@angular/forms": "^22.2.3",
+    "@angular/platform-browser": "^22.2.3",
+    "@angular/platform-browser-dynamic": "^22.2.3",
+    "@angular/router": "^22.2.3",
+    "@ant-design/icons-angular": "^22.1.1",
+    "ng-zorro-antd": "^22.1.2",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "^0.16.3"
   },
   "devDependencies": {
-    "@angular/build": "^22.2.0",
-    "@angular/cli": "latest",
-    "@angular/compiler-cli": "latest",
+    "@angular/build": "^22.2.5",
+    "@angular/cli": "^22.2.4",
+    "@angular/compiler-cli": "^22.2.3",
     "@eslint/js": "^10.0.1",
-    "@types/node": "latest",
-    "angular-eslint": "latest",
+    "@types/node": "^26.6.5",
+    "angular-eslint": "^22.6.0",
     "eslint": "^10.11.0",
+    "jsdom": "^28.1.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "latest"
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^4.1.12"
   },
-  "pnpm": {
-    "dangerouslyAllowAllBuilds": true
-  }
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "license": "MIT"
 }

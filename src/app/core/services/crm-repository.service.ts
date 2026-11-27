@@ -32,6 +32,7 @@ import {
   SEED_OPPORTUNITIES
 } from '@core/fixtures/mock-crm-data';
 import { generateId } from '@core/utils/uuid';
+import { BUILD_ENV } from '../../../generated/build-env';
 import {
   applyStageTransition,
   calculateExpectedRevenue,
@@ -169,10 +170,19 @@ function isSeedDataEnabled(): boolean {
  *
  * This is deliberately not `import.meta.env`: the app is built without Vite's
  * own env handling in every configuration, and a missing `import.meta.env` must
- * not take the application down. Anything already present on `globalThis` is
- * honoured, which covers a runtime-injected config object.
+ * not take the application down.
+ *
+ * Lookup order:
+ * 1. `BUILD_ENV` — values baked in from `.env` / `process.env` at build time
+ *    by `scripts/write-build-env.mjs` (the documented configuration path);
+ * 2. `globalThis.env` / `globalThis` — honoured for a runtime-injected config
+ *    object, so either mechanism works.
  */
 function readBuildTimeEnv(name: string): string | undefined {
+  const generated = BUILD_ENV[name];
+  if (typeof generated === 'string' && generated.length > 0) {
+    return generated;
+  }
   const scope = globalThis as unknown as Record<string, unknown>;
   const fromEnv = scope['env'];
   if (fromEnv !== null && typeof fromEnv === 'object') {

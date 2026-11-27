@@ -1,5 +1,17 @@
+overrides:
+  zod: '>=4.6.6'
+  source-map-js: '>=1.2.2'
+
+# Scoped build-script allowance (SEC-002): only these packages may run their
+# lifecycle build scripts; everything else installs without executing code.
+# (`allowBuilds` is pnpm 11's per-package form of `onlyBuiltDependencies`.)
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+minimumReleaseAgeExclude:
+  - '@angular-devkit/architect@0.2202.5'
+  - '@angular-devkit/core@22.2.5'
+  - '@angular/build@22.2.5'

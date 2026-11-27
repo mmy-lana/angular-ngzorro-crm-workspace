@@ -41,3 +41,71 @@
     padding: 8px 12px;
   }
 }
+
+/* WCAG 2.2 AA target-size floor (SC 2.5.8) — A11Y-001.
+   ≥24x24 CSS px at fine pointer, >=44x44 at coarse. min-* grows the hit box
+   without changing visuals where the control already measures larger. */
+@media (pointer: fine) {
+  .tab-bar__close {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .list__sort {
+    min-height: 24px;
+  }
+
+  .ant-drawer-close {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .ant-input-number-handler {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .utility-bar__status {
+    min-height: 24px;
+  }
+}
+
+@media (pointer: coarse) {
+  .tab-bar__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .list__sort {
+    min-height: 44px;
+  }
+
+  .ant-drawer-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ant-input-number-handler {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .utility-bar__status {
+    min-height: 44px;
+  }
+}
+
+/* Honors prefers-reduced-motion — A11Y-002 (CSS half; the bootstrap half swaps
+   to Angular's noop animations in app.config.ts). Transforms are deliberately
+   untouched: ng-zorro positions overlays with transforms — it is motion, not
+   placement, that the preference is about. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,6 +1,7 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, EnvironmentProviders, Provider, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideNzI18n, en_US } from 'ng-zorro-antd/i18n';
 import { provideNzIcons } from 'ng-zorro-antd/icon';
 import { provideNzNativeDateAdapter } from 'ng-zorro-antd/core/time';
@@ -34,11 +35,23 @@ export const APP_ICONS: IconDefinition[] = [
   MenuOutline, EditOutline, DeleteOutline, DownOutline
 ];
 
+/**
+ * Honors `prefers-reduced-motion` (A11Y-002): users asking for reduced motion
+ * get Angular's noop animations, so ng-zorro drawers/dropdowns/tabs appear
+ * without transitions instead of animating unconditionally.
+ */
+function motionSafeAnimations(): Provider | EnvironmentProviders {
+  const prefersReduced =
+    typeof globalThis.matchMedia === 'function' &&
+    globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return prefersReduced ? provideNoopAnimations() : provideAnimationsAsync();
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter([], withComponentInputBinding()),
-    provideAnimationsAsync(),
+    motionSafeAnimations(),
     provideNzI18n(en_US),
     provideNzIcons(APP_ICONS),
     provideNzConfig({

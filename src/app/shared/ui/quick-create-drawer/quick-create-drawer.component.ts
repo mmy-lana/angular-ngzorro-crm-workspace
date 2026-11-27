@@ -91,7 +91,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-item>
                     <nz-form-label nzFor="acc-industry" nzRequired>Industry</nz-form-label>
                     <nz-form-control>
-                      <nz-select id="acc-industry" formControlName="industry">
+                      <nz-select nzId="acc-industry" formControlName="industry">
                         @for (option of industryOptions; track option) {
                           <nz-option [nzValue]="option" [nzLabel]="option" />
                         }
@@ -103,13 +103,13 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-item>
                     <nz-form-label nzFor="acc-revenue" nzRequired>Annual revenue (USD)</nz-form-label>
                     <nz-form-control>
-                      <nz-input-number id="acc-revenue" formControlName="annualRevenue" [nzMin]="0" [nzStep]="100000" nzSize="large" />
+                      <nz-input-number nzId="acc-revenue" formControlName="annualRevenue" [nzMin]="0" [nzStep]="100000" nzSize="large" />
                     </nz-form-control>
                   </nz-form-item>
                   <nz-form-item>
                     <nz-form-label nzFor="acc-rating" nzRequired>Rating</nz-form-label>
                     <nz-form-control>
-                      <nz-select id="acc-rating" formControlName="rating">
+                      <nz-select nzId="acc-rating" formControlName="rating">
                         <nz-option nzValue="HOT" nzLabel="Hot" />
                         <nz-option nzValue="WARM" nzLabel="Warm" />
                         <nz-option nzValue="COLD" nzLabel="Cold" />
@@ -160,7 +160,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                 <nz-form-item>
                   <nz-form-label nzFor="con-account" nzRequired>Account</nz-form-label>
                   <nz-form-control>
-                    <nz-select id="con-account" formControlName="accountId" nzShowSearch nzPlaceHolder="Select an account">
+                    <nz-select nzId="con-account" formControlName="accountId" nzShowSearch nzPlaceHolder="Select an account">
                       @for (option of accountOptions(); track option.value) {
                         <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                       }
@@ -226,7 +226,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                 <nz-form-item>
                   <nz-form-label nzFor="opp-account" nzRequired>Account</nz-form-label>
                   <nz-form-control>
-                    <nz-select id="opp-account" formControlName="accountId" nzShowSearch nzPlaceHolder="Select an account">
+                    <nz-select nzId="opp-account" formControlName="accountId" nzShowSearch nzPlaceHolder="Select an account">
                       @for (option of accountOptions(); track option.value) {
                         <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                       }
@@ -237,7 +237,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-label nzFor="opp-contact" nzRequired>Primary contact</nz-form-label>
                   <nz-form-control>
                     <nz-select
-                      id="opp-contact"
+                      nzId="opp-contact"
                       formControlName="primaryContactId"
                       nzShowSearch
                       [nzPlaceHolder]="selectedAccountId() ? 'Select a contact' : 'Choose an account first'"
@@ -255,7 +255,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-item>
                     <nz-form-label nzFor="opp-stage" nzRequired>Stage</nz-form-label>
                     <nz-form-control>
-                      <nz-select id="opp-stage" formControlName="stage">
+                      <nz-select nzId="opp-stage" formControlName="stage">
                         @for (option of stageOptions; track option.value) {
                           <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                         }
@@ -265,7 +265,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-item>
                     <nz-form-label nzFor="opp-amount" nzRequired>Amount (USD)</nz-form-label>
                     <nz-form-control>
-                      <nz-input-number id="opp-amount" formControlName="amount" [nzMin]="0" [nzStep]="10000" nzSize="large" />
+                      <nz-input-number nzId="opp-amount" formControlName="amount" [nzMin]="0" [nzStep]="10000" nzSize="large" />
                     </nz-form-control>
                   </nz-form-item>
                 </div>
@@ -300,7 +300,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                 <nz-form-item>
                   <nz-form-label nzFor="act-type" nzRequired>Activity type</nz-form-label>
                   <nz-form-control>
-                    <nz-select id="act-type" formControlName="type">
+                    <nz-select nzId="act-type" formControlName="type">
                       @for (option of activityTypeOptions; track option.value) {
                         <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                       }
@@ -315,7 +315,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-item>
                     <nz-form-label nzFor="act-priority" nzRequired>Priority</nz-form-label>
                     <nz-form-control>
-                      <nz-select id="act-priority" formControlName="priority">
+                      <nz-select nzId="act-priority" formControlName="priority">
                         @for (option of priorityOptions; track option.value) {
                           <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                         }
@@ -325,7 +325,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                   <nz-form-item>
                     <nz-form-label nzFor="act-status" nzRequired>Status</nz-form-label>
                     <nz-form-control>
-                      <nz-select id="act-status" formControlName="status">
+                      <nz-select nzId="act-status" formControlName="status">
                         @for (option of statusOptions; track option.value) {
                           <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                         }
@@ -342,7 +342,7 @@ const ENTITY_LABELS: Record<DrawerEntityType, string> = {
                 <nz-form-item>
                   <nz-form-label nzFor="act-assignee">Assigned to</nz-form-label>
                   <nz-form-control>
-                    <nz-select id="act-assignee" formControlName="assignedToName" nzShowSearch nzPlaceHolder="Unassigned">
+                    <nz-select nzId="act-assignee" formControlName="assignedToName" nzShowSearch nzPlaceHolder="Unassigned">
                       @for (option of assigneeOptions(); track option.value) {
                         <nz-option [nzValue]="option.value" [nzLabel]="option.label" />
                       }
